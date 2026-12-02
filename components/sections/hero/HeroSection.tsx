@@ -26,13 +26,20 @@ export default function HeroSection() {
          ring-navy/[0.06] sm:p-7 lg:w-(--cw)
         xl:p-7 shadow-[0_30px_60px_-30px_rgba(33,37,92,0.35)] backdrop-blur-md in-data-noblur:backdrop-blur-none lg:p-8">
 
-          <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-accent-ink xl:text-[12px]">
-            <span className="h-px w-6 bg-accent xl:w-8" />
-            {HERO_COPY.eyebrow}
-          </p>
-          <h1 className="mt-5 font-display text-[30px] font-semibold leading-[1.08] tracking-tight sm:text-[38px] lg:text-[42px] xl:text-[40px] 2xl:text-[50px]">
-            {HERO_COPY.title}{" "}
-            <span className="text-accent">{HERO_COPY.highlight}</span>
+          {/* SEO: la línea chica (rubro) va DENTRO del h1, así el título principal de la página dice
+              de qué trata ("Bancaseguros y telecomunicaciones: conectamos al sponsor…"). Se ve igual
+              que antes: cada parte es un bloque con su propio estilo. El ":" oculto separa las dos
+              partes para buscadores y lectores de pantalla (si no, se leían pegadas) */}
+          <h1>
+            <span className="flex items-center gap-3 font-mono text-[11px] uppercase leading-normal tracking-[0.25em] text-accent-ink xl:text-[12px]">
+              <span aria-hidden="true" className="h-px w-6 bg-accent xl:w-8" />
+              {HERO_COPY.eyebrow}
+              <span className="sr-only">: </span>
+            </span>
+            <span className="mt-5 block font-display text-[30px] font-semibold leading-[1.08] tracking-tight sm:text-[38px] lg:text-[42px] xl:text-[40px] 2xl:text-[50px]">
+              {HERO_COPY.title}{" "}
+              <span className="text-accent">{HERO_COPY.highlight}</span>
+            </span>
           </h1>
           <p className="mt-5 text-[15px] leading-relaxed text-navy/70 xl:mt-6 xl:text-[17px]">
             {HERO_COPY.text}
