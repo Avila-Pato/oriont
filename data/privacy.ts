@@ -13,6 +13,12 @@ export const PRIVACY = {
   updated: "19 de noviembre de 2026",
   company: SITE.legalName,
   intro: `En ${SITE.name} cuidamos los datos personales que nos entregas. Aquí explicamos qué datos recogemos en este sitio, para qué los usamos y cómo puedes ejercer tus derechos.`,
+  // lo esencial, arriba de la página (debe calzar con las secciones de abajo)
+  summary: [
+    { title: "Solo lo del formulario", text: "Nombre, correo y mensaje; empresa y teléfono si quieres." },
+    { title: "Sin cookies de seguimiento", text: "No usamos cookies de publicidad ni de analítica." },
+    { title: "No vendemos tus datos", text: "Los usamos solo para responderte y darle seguimiento." },
+  ],
   sections: [
     {
       title: "Responsable",
