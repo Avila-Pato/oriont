@@ -3,6 +3,7 @@ import Link from "next/link";
 import OriontLogo from "@/components/ui/OriontLogo";
 import { PRIVACY } from "@/data/privacy";
 import { SITE } from "@/data/site";
+import PrivacyIndex from "./PrivacyIndex";
 
 const title = "Política de privacidad";
 const description = `Cómo ${PRIVACY.company} trata los datos personales que recibe a través de este sitio.`;
@@ -41,6 +42,7 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
 
 export default function PrivacyPage() {
   const sections = PRIVACY.sections.map((s) => ({ ...s, id: slug(s.title) }));
+
 
   return (
     <main className="container-page flex min-h-dvh flex-col py-6 text-navy md:py-8">
@@ -82,24 +84,7 @@ export default function PrivacyPage() {
 
       <div className="grid gap-12 py-12 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-20 lg:py-16 xl:grid-cols-[260px_minmax(0,1fr)]">
         {/* índice: fijo al costado en escritorio; en celular no hace falta (se lee de corrido) */}
-        <nav aria-label="Contenido" className="hidden lg:block">
-          <div className="sticky top-8">
-            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-navy/50">Contenido</p>
-            <ol className="mt-4 space-y-1">
-              {sections.map((s, i) => (
-                <li key={s.id}>
-                  <a
-                    href={`#${s.id}`}
-                    className="flex gap-3 rounded-lg px-2 py-1.5 text-[14px] text-navy/70 transition-colors hover:bg-ice hover:text-navy"
-                  >
-                    <span className="font-mono text-[12px] leading-[21px] text-accent-ink">{num(i)}</span>
-                    {s.title}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </nav>
+        <PrivacyIndex  sections={sections} />
 
         <article className="max-w-[720px]">
           {sections.map((s, i) => (
