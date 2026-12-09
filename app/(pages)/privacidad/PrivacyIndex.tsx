@@ -19,7 +19,7 @@ function PrivacyIndex({ sections }: { sections: Section[] }) {
           }
         });
       },
-      { rootMargin: "-50% 0px -50% 0px" },
+      { rootMargin: "-50% 0px -50% 0px", threshold: 0,  },
     );
     sections.forEach((s) => {
       const el = document.getElementById(s.id);

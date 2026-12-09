@@ -84,7 +84,7 @@ export default function PrivacyPage() {
 
       <div className="grid gap-12 py-12 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-20 lg:py-16 xl:grid-cols-[260px_minmax(0,1fr)]">
         {/* índice: fijo al costado en escritorio; en celular no hace falta (se lee de corrido) */}
-        <PrivacyIndex  sections={sections} />
+        <PrivacyIndex  sections={sections}  />
 
         <article className="max-w-[720px]">
           {sections.map((s, i) => (
