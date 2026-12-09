@@ -53,7 +53,7 @@ export default function PrivacyPage() {
         <Link
           href="/"
           className="group inline-flex items-center gap-2 text-[13px] font-medium text-navy/70 transition-opacity hover:text-navy md:text-[14px]"
-        >
+        > 
           <span className="transition-transform group-hover:-translate-x-0.5">←</span>
           Volver al inicio
         </Link>

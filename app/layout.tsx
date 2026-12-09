@@ -79,7 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full antialiased`}
     >
       {/* suppressHydrationWarning: extensiones (ej. ColorZilla) agregan atributos al body */}
-      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+      <body  className="min-h-full flex flex-col" suppressHydrationWarning>
         <SmoothScroll>{children}</SmoothScroll>      </body>
     </html>
   );
