@@ -40,8 +40,10 @@ const stats = brands.find((b) => b.stats)?.stats;
 export default function ServicesSection() {
   return (
     <section id="servicios" className="relative bg-background py-20 text-navy md:py-24">
-      <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6 xl:gap-5">
-        <div className="flex flex-col border-t border-navy/70 pt-8 lg:border-b lg:border-b-navy/10 lg:pb-8">
+      <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-0">
+        {/* sin espacio entre columnas: las líneas de arriba y de abajo corren de lado a lado sin cortarse
+            (la separación la da el relleno derecho de esta columna) */}
+        <div className="flex flex-col border-t border-navy/15 pt-8 lg:border-b lg:border-b-navy/15 lg:pb-8 lg:pr-12 xl:pr-16">
           <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-accent-ink xl:text-[12px]">
             <span className="h-px w-6 bg-accent xl:w-8" />
             Nuestras empresas
@@ -76,7 +78,7 @@ export default function ServicesSection() {
         </div>
 
         {/* al llegar desde el menú (#servicios) las filas quedan enteras a la vista */}
-        <ol data-anchor-focus className="border-y border-t-navy/70 border-b-navy/10">
+        <ol data-anchor-focus className="border-y border-navy/15">
           {brands.map((b, i) => (
             <li key={b.id} data-row={i} className={i > 0 ? "border-t border-navy/10" : ""}>
               <a
