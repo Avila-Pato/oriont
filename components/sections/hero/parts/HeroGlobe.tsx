@@ -75,7 +75,7 @@ export default function HeroGlobe({ className = "" }: { className?: string }) {
 
       {/* tarjeta del país activo */}
       <div
-        className={`pointer-events-none absolute right-0 top-[6%] w-[230px] rounded-2xl border border-navy/10 bg-white/90 p-5 shadow-[0_20px_50px_-25px_rgba(33,37,92,0.45)] backdrop-blur-xl transition-[opacity,translate] duration-300 max-sm:right-[-2%] max-sm:top-0 max-sm:w-[150px] max-sm:rounded-xl max-sm:p-3 ${
+        className={`pointer-events-none absolute right-0 top-[6%] w-[230px] rounded-2xl border border-navy/10 bg-white/90 p-5 shadow-[0_20px_50px_-25px_rgba(33,37,92,0.45)] backdrop-blur-xl transition-[opacity,translate] duration-300 max-sm:right-[-2%] max-sm:top-7 max-sm:w-[150px] max-sm:rounded-xl max-sm:p-3 ${
           info ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
         }`}
         aria-live="polite"

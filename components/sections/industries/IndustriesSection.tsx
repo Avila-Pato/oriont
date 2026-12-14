@@ -2,12 +2,12 @@ import SponsorLive from "./parts/SponsorLive";
 import SponsorCircuit from "./parts/SponsorCircuit";
 import SponsorScrollColor from "./parts/SponsorScrollColor";
 import SponsorsReveal from "./parts/SponsorsReveal";
+import SponsorGrid from "./parts/SponsorGrid";
 
 export default function IndustriesSection() {
   return (
-    // solo escritorio: en celular la sección no se muestra (decisión de contenido). Con display:none
-    // sus observers nunca la ven "cerca", así que tampoco se preparan sus animaciones.
-    <SponsorsReveal id="industrias" className="w-full bg-white max-lg:hidden lg:min-h-[100svh]">
+    // escritorio: abanico de circuito (SponsorCircuit) · celular y tablet: grilla compacta (SponsorGrid)
+    <SponsorsReveal id="industrias" className="w-full bg-white lg:min-h-[100svh]">
       {/* título y descripción arriba, todas las marcas abajo */}
       <div className="container-page grid gap-12 py-16 lg:gap-16">
         {/* escritorio: título a la izquierda y, a la derecha, la marca encendida en el muro */}
@@ -32,10 +32,12 @@ export default function IndustriesSection() {
             forman parte de lo que hacemos.
           </p>
         </div>
-        <div>
+        {/* el nombre de la marca encendida: solo escritorio (en celular alargaba la sección) */}
+        <div className="hidden lg:block">
           <SponsorLive />
         </div>
         </div>
+        <SponsorGrid />
         <SponsorScrollColor />
       </div>
       {/* escritorio: abanico de circuito desde el medio del borde izquierdo, fuera del contenedor

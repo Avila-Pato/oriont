@@ -2,8 +2,7 @@
 export const NAV_LINKS = [
   { label: "Soluciones", href: "#soluciones" },
   { label: "Servicios", href: "#servicios" },
-  // la sección de sponsors solo existe en escritorio: no va en el menú de celular
-  { label: "Industrias", href: "#industrias", desktopOnly: true },
+  { label: "Industrias", href: "#industrias" },
   { label: "Nosotros", href: "#nosotros" },
 ];
 

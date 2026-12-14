@@ -1,4 +1,5 @@
 import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 import ContactDrawer from "@/components/contact/ContactDrawer";
 import AboutSection from "@/components/sections/about/AboutSection";
 import HeroSection from "@/components/sections/hero/HeroSection";
@@ -27,6 +28,8 @@ export default function Home() {
       <IndustriesSection />
 
       <AboutSection />
+
+      <Footer />
 
       {/* panel de contacto que abre "Contáctanos" (encima de la página, sin scroll) */}
       <ContactDrawer />

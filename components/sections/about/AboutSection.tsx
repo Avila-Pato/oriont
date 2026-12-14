@@ -608,30 +608,7 @@ function CtaText({ hidden = false }: { hidden?: boolean }) {
         {ABOUT_CTA.text}
       </p>
 
-      {/* datos de contacto */}
-      <ul
-        className={`mt-8 flex flex-col items-center gap-4 border-t border-navy/10 pt-6 sm:flex-row sm:items-start sm:gap-10 xl:mt-9 ${start}`}
-      >
-        {ABOUT_CTA.contact.map((c) => (
-          <li key={c.label} className="flex items-center  gap-3 text-left">
-            <span className="grid h-10 w-10 shrink-0 place-items-center  rounded-full bg-accent/10 text-accent 2xl:h-12 2xl:w-12">
-              <ContactIcon name={c.icon} />
-            </span>
-            <span>
-              <span className="block items-center justify-center text-center font-mono text-[10px] uppercase tracking-[0.2em] text-navy/70 2xl:text-[11px]">
-                {c.label}  
-              </span>
-              {c.href ? (
-                <a href={c.href} className="text-[14px] font-medium text-navy hover:text-accent 2xl:text-[16px]">
-                  {c.value}
-                </a>
-              ) : (
-                <span className="text-[14px] font-medium text-navy 2xl:text-[16px]">{c.value}</span>
-              )}
-            </span>
-          </li>
-        ))}
-      </ul>
+      {/* la dirección y el correo van en el pie de página (Footer) */}
     </div>
   );
 }

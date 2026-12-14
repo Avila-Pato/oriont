@@ -85,6 +85,79 @@ export default function Navbar() {
     bottom: Math.max(shell.open.top + shell.open.height, shell.tight.top + shell.tight.height),
   };
 
+  // Avance por sección de la línea de abajo de la cápsula. Cada sección del menú ocupa en la línea
+  // el tramo que está bajo su enlace: estando en Industrias la línea llega bajo "Industrias" y
+  // crece dentro de ese tramo según cuánto se recorrió la sección (con la misma línea al 40 % de
+  // la pantalla que useActiveSection). Antes de la primera sección (hero) crece hasta el primer
+  // enlace; después de la última (al llegar al formulario de contacto), hasta el final. Posiciones medidas solo al cambiar de
+  // tamaño la página; en cada scroll solo se lee scrollY y se escribe `scale` (sin reflow).
+  const barRef = useRef<HTMLSpanElement>(null);
+  const listShift = shift.list;
+  useEffect(() => {
+    const bar = barRef.current;
+    const list = listRef.current;
+    if (!bar || !list || !shell) return;
+    const lineLeft = shell.tight.left + shell.tight.radius;
+    const lineW = shell.tight.width - 2 * shell.tight.radius;
+    let marks: { top: number; end: number; from: number; to: number }[] = [];
+    let maxPos = 0;
+    let raf = 0;
+    const clamp = (v: number) => Math.min(1, Math.max(0, v));
+
+    const update = () => {
+      raf = 0;
+      if (!marks.length || lineW <= 0) return;
+      const pos = window.scrollY + window.innerHeight * 0.4;
+      const first = marks[0];
+      const last = marks[marks.length - 1];
+      let px: number;
+      if (pos < first.top) {
+        px = first.from * clamp(pos / first.top);
+      } else if (pos >= last.end) {
+        px = last.to + (lineW - last.to) * clamp((pos - last.end) / Math.max(1, maxPos - last.end));
+      } else {
+        // la sección en la que está la línea al 40 %; entre secciones se queda al final de la anterior
+        let k = marks.length - 1;
+        while (k > 0 && pos < marks[k].top) k--;
+        const m = marks[k];
+        px = m.from + (m.to - m.from) * clamp((pos - m.top) / (m.end - m.top));
+      }
+      bar.style.scale = `${clamp(px / lineW)} 1`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    const measure = () => {
+      const y = window.scrollY;
+      maxPos = document.documentElement.scrollHeight - window.innerHeight * 0.6;
+      // el formulario de contacto (al final de Nosotros): ahí la línea termina de llenarse hasta el
+      // final de la cápsula, también bajo "Contáctanos"
+      const contact = document.getElementById("contacto");
+      const contactTop = contact ? contact.getBoundingClientRect().top + y : Infinity;
+      marks = SECTION_IDS.flatMap((id, k) => {
+        const sec = document.getElementById(id);
+        const li = itemRefs.current[NAV_LINKS[k].href];
+        if (!sec || !li) return [];
+        const r = sec.getBoundingClientRect();
+        const from = list.offsetLeft + listShift + li.offsetLeft - lineLeft;
+        // la última termina a más tardar donde termina el scroll: así llega a completar su tramo
+        const end = Math.min(r.bottom + y, maxPos, k === SECTION_IDS.length - 1 ? contactTop : Infinity);
+        return [{ top: r.top + y, end, from, to: from + li.offsetWidth }];
+      });
+      update();
+    };
+    // ResizeObserver: entrega después del layout (sin reflow forzado) y cubre cambios de alto
+    // de la página (imágenes, secciones que se arman con el scroll)
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [shell, listShift]);
+
   // el indicador sigue al enlace bajo el mouse; si no hay, a la sección actual; si no, se oculta
   const target = hovered ?? active;
   useEffect(() => {
@@ -103,10 +176,10 @@ export default function Navbar() {
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
       <nav
         ref={navRef}
-        className="relative mx-auto grid max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-4 py-4 md:px-8"
+        className="relative mx-auto grid max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-4 py-1 md:px-8 lg:py-4"
       >
         {/* cápsula azul: envuelve los enlaces y al bajar se estira hasta el botón */}
-        {box && area && (
+        {shell && box && area && (
           // la sombra va en el contenedor (drop-shadow sigue la forma recortada).
           // will-change: capa propia. Si no, compartía capa con los enlaces y cada repintado de ellos
           // (indicador que se desliza, color del texto) volvía a calcular esta sombra difuminada
@@ -122,9 +195,30 @@ export default function Navbar() {
                   area.bottom - box.top - box.height
                 }px ${box.left - area.left}px round ${box.radius}px)`,
               }}
-            />
+            >
+              {/* avance por sección: línea blanca fina pegada al borde de abajo de la cápsula ya
+                  estirada (la de al bajar), solo en su tramo recto entre las dos curvas. Su largo
+                  lo pone el efecto de "avance por sección" (escala, sin reflow): llega justo bajo el
+                  enlace de la sección en pantalla y avanza dentro de él según cuánto se recorrió */}
+              <span
+                ref={barRef}
+                className="absolute h-0.5 origin-left bg-white/85"
+                style={{
+                  left: shell.tight.left - area.left + shell.tight.radius,
+                  width: shell.tight.width - 2 * shell.tight.radius,
+                  top: shell.tight.top + shell.tight.height - area.top - 2,
+                  scale: "0 1",
+                }}
+              />
+            </span>
           </span>
         )}
+        {/* celular y tablet: barra blanca pegada arriba, de borde a borde de la pantalla, detrás del
+            logo y el botón del menú (la cápsula azul es solo de escritorio) */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 border-b border-navy/10 bg-white shadow-[0_8px_24px_-16px_rgba(33,37,92,0.35)] lg:hidden"
+        />
         {/* logo */}
         <a
           href="#"
@@ -132,11 +226,11 @@ export default function Navbar() {
           // cápsula blanca con borde y sombra fijos: el logo se despega del fondo claro del hero desde
           // el primer frame. Blanco sólido, sin backdrop-blur: al 95 % el blur casi no se veía y, como
           // el menú es fijo, se recalculaba en cada cuadro de scroll de toda la página (GPU)
-          className={`pointer-events-auto relative justify-self-start flex h-14 items-center rounded-full bg-white px-4 shadow-[0_10px_30px_-10px_rgba(33,37,92,0.45)] ring-1 ring-navy/10 transition-opacity duration-500 ${
+          className={`pointer-events-auto relative justify-self-start flex h-12 items-center rounded-full px-1 lg:h-14 lg:px-4 transition-opacity lg:bg-white lg:shadow-[0_10px_30px_-10px_rgba(33,37,92,0.45)] lg:ring-1 lg:ring-navy/10 duration-500 ${
             tight ? "lg:pointer-events-none lg:opacity-0" : ""
           }`}
         >
-          <OriontLogo className="relative h-10 w-auto" eager />
+          <OriontLogo className="relative h-8 w-auto lg:h-10" eager />
         </a>
 
         {/* enlaces: cápsula central con indicador deslizante */}
@@ -201,12 +295,12 @@ export default function Navbar() {
             }}
             // misma cápsula blanca que el logo, arriba y al bajar (antes crema que cambiaba al
             // hacer scroll). El borde del hover va en ::after y solo anima opacity
-            className="group relative hidden h-12 items-center gap-3 rounded-full bg-white pl-6 pr-2 text-[13px] font-medium text-navy shadow-[0_10px_30px_-10px_rgba(33,37,92,0.45)] ring-1 ring-navy/10 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] after:absolute after:-inset-px after:rounded-full after:border after:border-navy after:opacity-0 after:transition-opacity after:duration-300 hover:after:opacity-30 sm:inline-flex"
+            className="group relative hidden h-10 items-center gap-3 rounded-full bg-white pl-5 pr-1.5 lg:h-12 lg:pl-6 lg:pr-2 text-[13px] font-medium text-navy lg:shadow-[0_10px_30px_-10px_rgba(33,37,92,0.45)] ring-1 ring-navy/10 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] after:absolute after:-inset-px after:rounded-full after:border after:border-navy after:opacity-0 after:transition-opacity after:duration-300 hover:after:opacity-30 sm:inline-flex"
             style={{ transform: `translateX(${tight ? shift.cta : 0}px)` }}
           >
             {NAV_CTA.label}
             {/* ícono de correo (antes una flecha); al pasar el mouse crece un poco */}
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-accent text-white transition-transform duration-300 group-hover:scale-110">
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-accent text-white lg:h-10 lg:w-10 transition-transform duration-300 group-hover:scale-110">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -227,10 +321,9 @@ export default function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
-            // misma cápsula blanca que el logo al bajar (antes un círculo azul marino macizo).
-            // Blanco sólido, sin backdrop-blur (igual que el logo): el botón es fijo y el desenfoque
-            // se recalculaba en cada cuadro de scroll en el celular; al 85 % casi no se notaba
-            className="relative grid h-14 w-14 place-items-center rounded-full border border-navy/10 bg-white shadow-[0_8px_30px_-12px_rgba(33,37,92,0.3)] lg:hidden"
+            // va dentro de la barra blanca larga del celular (sin fondo propio). Sin backdrop-blur: el
+            // menú es fijo y el desenfoque se recalculaba en cada cuadro de scroll en el celular
+            className="relative -mr-2 grid h-12 w-12 place-items-center rounded-full lg:hidden"
           >
             <span className="relative block h-3 w-4">
               <span
@@ -254,7 +347,7 @@ export default function Navbar() {
         }`}
       >
         <ul className="flex flex-col px-3 pt-3">
-          {NAV_LINKS.filter((l) => !("desktopOnly" in l)).map((l, i) => (
+          {NAV_LINKS.map((l, i) => (
             <li key={l.href} className="border-b border-navy/8 last:border-0">
               <a
                 href={l.href}
