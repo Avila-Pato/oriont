@@ -50,6 +50,7 @@ export default function BrandStats({ stats }: { stats: BrandStat[] }) {
     };
   }, [stats]);
 
+  // AÑOS, PERSONAS CLIENTES, PRECENTACION
   return (
     <dl ref={wrap} className="grid grid-cols-3">
       {stats.map((s, i) => (

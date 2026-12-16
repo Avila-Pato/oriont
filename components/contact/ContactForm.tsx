@@ -7,6 +7,7 @@ import { CONTACT_ENDPOINT, TURNSTILE_SITE_KEY } from "./config";
 import {
   ADMIN_TEMPLATE,
   MAIL_ADMIN_TO,
+  MAIL_SKIP_ADMIN,
   MAIL_FROM_ALIAS,
   MAIL_PROVIDER,
   USER_TEMPLATE,
@@ -293,10 +294,13 @@ export default function ContactForm({ className = "" }: { className?: string }) 
       placeholders: ph,
     };
 
+    // en pruebas (MAIL_SKIP_ADMIN) solo va la confirmación; en producción, los dos
+    const messages = MAIL_SKIP_ADMIN ? [userPayload] : [userPayload, adminPayload];
+
     setStatus("sending");
     const secs = (Date.now() - loadTime.current) / 1000;
     log("enviando a", CONTACT_ENDPOINT, {
-      mensajes: [userPayload, adminPayload].map((m) => ({ to: m.to, subject: m.subject, fromAlias: m.fromAlias, provider: m.provider })),
+      mensajes: messages.map((m) => ({ to: m.to, subject: m.subject, fromAlias: m.fromAlias, provider: m.provider })),
       segundosDesdeCarga: Math.round(secs * 10) / 10, // MailSender bloquea si son menos de 3
       honeypotVacio: !data.get("_hp"),
     });
@@ -309,7 +313,7 @@ export default function ContactForm({ className = "" }: { className?: string }) 
           turnstileToken: token,
           _hp: String(data.get("_hp") ?? ""),
           _ts: String(loadTime.current),
-          messages: [userPayload, adminPayload],
+          messages,
         }),
         signal: AbortSignal.timeout(15000),
       });

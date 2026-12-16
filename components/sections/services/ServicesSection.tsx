@@ -1,6 +1,9 @@
+"use client"
 import { brands, type BrandId } from "@/data/services";
 import { BRAND_LOGOS } from "./parts/visuals";
 import BrandStats from "./parts/BrandStats";
+import { useState } from "react";
+import AccordionStats from "./parts/accordionStats";
 
 /* ---------- sección "Servicios": empresas del grupo ----------
  * Escritorio: a la izquierda el encabezado (arriba) y el texto con las tres rayitas de color de
@@ -38,12 +41,14 @@ const DASH_DIM = [
 const stats = brands.find((b) => b.stats)?.stats;
 
 export default function ServicesSection() {
+  const [vista, setVista] = useState<"grid" | "lista">("grid")
+  
   return (
-    <section id="servicios" className="relative bg-background py-20 text-navy md:py-24">
+    <section id="servicios" className="relative bg-white pb-12 pt-8 text-navy md:pb-14 md:pt-10">
       <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-0">
         {/* sin espacio entre columnas: las líneas de arriba y de abajo corren de lado a lado sin cortarse
             (la separación la da el relleno derecho de esta columna) */}
-        <div className="flex flex-col border-t border-navy/15 pt-8 lg:border-b lg:border-b-navy/15 lg:pb-8 lg:pr-12 xl:pr-16">
+        <div className="flex flex-col pt-8  lg:pb-8 lg:pr-12 xl:pr-16">
           <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-accent-ink xl:text-[12px]">
             <span className="h-px w-6 bg-accent xl:w-8" />
             Nuestras empresas
@@ -77,14 +82,24 @@ export default function ServicesSection() {
           </div>
         </div>
 
-        {/* al llegar desde el menú (#servicios) las filas quedan enteras a la vista */}
-        <ol data-anchor-focus className="border-y border-navy/15">
+        {/* al llegar desde el menú (#servicios) las filas quedan enteras a la vista.
+            Celular y tablet: una debajo de la otra, a lo ancho (Oriont al final);
+            escritorio: una fila por empresa, en el orden de los datos */}
+        {/* vista "grid": filas con logo; vista "lista": acordeón (AccordionStats) */}
+        {vista === "grid" ? (
+        <ol data-anchor-focus className="flex flex-col lg:block">
           {brands.map((b, i) => (
-            <li key={b.id} data-row={i} className={i > 0 ? "border-t border-navy/10" : ""}>
+            <li
+            key={b.id}
+              data-row={i}
+              className={`border-t border-navy/20 ${i === 0 ? "lg:border-t-0" : ""} ${
+                b.id === "oriont" ? "order-last lg:order-none" : ""
+              }`}
+            >
               <a
                 href={b.href}
                 {...externalLink(b.href)}
-                className="group relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-5 py-8 sm:grid-cols-[190px_minmax(0,1fr)_auto] lg:grid-cols-[170px_minmax(0,1fr)_auto] xl:grid-cols-[210px_minmax(0,1fr)_auto] sm:gap-x-7 xl:py-10 lg:short:py-6"
+                className="group relative grid grid-cols-1 items-center gap-x-5 gap-y-4 py-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-y-5 sm:py-8 lg:grid-cols-[170px_minmax(0,1fr)_auto] lg:gap-x-7 xl:grid-cols-[210px_minmax(0,1fr)_auto] xl:py-10 lg:short:py-6"
               >
                 {/* fondo de la fila al pasar el mouse: celeste muy suave que sobresale un poco a los
                     lados (opacidad de una capa: sin repintar ni mover nada) */}
@@ -93,19 +108,21 @@ export default function ServicesSection() {
                   className="absolute -inset-x-4 inset-y-2 rounded-2xl bg-ice/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                 />
                 {/* logo sin fondo, en un espacio de alto fijo (alineado a la izquierda) */}
-                <span className="relative col-span-2 flex h-16 items-center sm:col-span-1">
+                <span className="relative flex h-12 items-center sm:col-span-2 sm:h-16 lg:col-span-1">
                   {BRAND_LOGOS[b.id]}
                 </span>
 
                 <span className="relative">
                   <span className="block font-mono text-[11px] uppercase tracking-[0.2em] text-accent-ink">
-                    {pad(i)} · {b.name}
+                    {/* el número solo en escritorio: en celular/tablet Oriont va al final y el orden cambia */}
+                    <span className="hidden lg:inline">{pad(i)} · </span>
+                    {b.name}
                   </span>
-                  <span className="mt-2 block font-display text-[22px] font-semibold leading-tight tracking-tight xl:text-[26px]">
+                  <span className="mt-2 block font-display text-[19px] font-semibold leading-tight tracking-tight sm:text-[22px] xl:text-[26px]">
                     {b.tagline}
                   </span>
                   <span className="mt-2 block max-w-[440px] text-[14px] leading-relaxed text-navy/70 xl:text-[15px]">{b.text}</span>
-                  <span className="mt-4 block font-mono text-[11px] uppercase leading-relaxed tracking-[0.18em] text-navy/70">
+                  <span className="mt-4 block font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-navy/70 sm:text-[11px] sm:tracking-[0.18em]">
                     {b.tags.join(" · ")}
                   </span>
                 </span>
@@ -113,7 +130,7 @@ export default function ServicesSection() {
                 {/* flecha: se rellena de marino al pasar sobre la fila (opacidad de una capa, sin repintar) */}
                 <span
                   aria-hidden
-                  className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-full bg-navy/[0.06] text-navy transition-colors duration-300 group-hover:text-white"
+                  className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-full bg-navy/[0.06] max-sm:hidden text-navy transition-colors duration-300 group-hover:text-white"
                 >
                   <span className="absolute inset-0 rounded-full bg-navy opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                   <span className="relative transition-transform duration-300 group-hover:translate-x-0.5">→</span>
@@ -123,6 +140,12 @@ export default function ServicesSection() {
             </li>
           ))}
         </ol>
+        ) : (
+          <AccordionStats />
+        )}
+        <div className="p-4 bg-yellow-100 rounded-2xl text-center md:hidden block">
+          <button onClick={() => setVista((v) => (v === "grid" ? "lista" : "grid"))}>Cambiar vista</button>
+        </div>
       </div>
     </section>
   );

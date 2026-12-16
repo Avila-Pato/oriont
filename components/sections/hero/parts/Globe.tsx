@@ -533,6 +533,14 @@ export default function Globe({ className = "", active = null, focus = null, onH
       ctx.restore();
 
       // órbitas (mitad trasera antes de la esfera, delantera al final)
+      // trazo doble: primero blanco y encima el color de línea. Sobre fondo claro el blanco no se nota;
+      // sobre el azul marino del fondo la órbita queda clara (si no, desaparecía)
+      const strokeOnAny = (a: number) => {
+        ctx.strokeStyle = `rgba(255,255,255,${Math.min(0.7, a * 2.2)})`;
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(${LINE},${a})`;
+        ctx.stroke();
+      };
       const orbits = (front: boolean) => {
         for (let i = 0; i < 4; i++) {
           ctx.save();
@@ -543,14 +551,13 @@ export default function Globe({ className = "", active = null, focus = null, onH
           const a0 = front ? 0 : Math.PI;
           ctx.lineWidth = 0.8;
           ctx.setLineDash(i % 2 ? [2, 5] : []);
-          ctx.strokeStyle = `rgba(${LINE},${0.3 - i * 0.05})`;
           ctx.beginPath();
           ctx.ellipse(0, 0, rx, ry, 0, a0, a0 + Math.PI);
-          ctx.stroke();
+          strokeOnAny(0.3 - i * 0.05);
           ctx.setLineDash([]);
           if (front) {
             // marcas de graduación
-            ctx.strokeStyle = `rgba(${LINE},${0.28 - i * 0.04})`;
+            const tickA = 0.28 - i * 0.04;
             for (let k = 1; k < 12; k++) {
               const a = (k / 12) * Math.PI;
               const x = Math.cos(a) * rx;
@@ -562,7 +569,7 @@ export default function Globe({ className = "", active = null, focus = null, onH
               ctx.beginPath();
               ctx.moveTo(x, y);
               ctx.lineTo(x + (nx / nl) * len, y + (ny / nl) * len);
-              ctx.stroke();
+              strokeOnAny(tickA);
             }
             // nodo ⊕ que recorre la órbita
             const a = (((now * 0.00005 * (i + 1) + i * 0.7) % 1) * Math.PI);

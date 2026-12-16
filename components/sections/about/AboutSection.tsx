@@ -384,7 +384,8 @@ export default function AboutSection() {
     <div ref={track} id="nosotros" className="relative lg:h-[calc(max(100svh,560px)+140vh)]">
     <section
       ref={scope}
-      className="relative flex w-full flex-col items-center overflow-hidden px-4 py-24 lg:sticky lg:top-0 lg:block lg:p-0"
+      className="relative flex w-full flex-col items-center bg-white
+      overflow-hidden px-4 py-24 lg:sticky lg:top-0 lg:block lg:p-0"
     >
       {/* escenario a pantalla completa: círculo de fondo + tarjetas en una elipse */}
       <div ref={stage} className="relative mx-auto h-svh min-h-[560px] w-full max-w-[2200px] max-lg:hidden">

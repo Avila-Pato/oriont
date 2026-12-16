@@ -16,6 +16,9 @@ export const MAIL_PROVIDER = "GRAPH";
 /** Casilla interna que recibe el aviso de cada contacto. NEXT_PUBLIC_CONTACT_ADMIN_TO (opcional,
  *  solo en .env.local) la reemplaza para pruebas: así el aviso no le llega a contacto@. */
 export const MAIL_ADMIN_TO = process.env.NEXT_PUBLIC_CONTACT_ADMIN_TO || CONTACT_FORM.to;
+/** Solo pruebas: con NEXT_PUBLIC_CONTACT_SKIP_ADMIN=1 (en .env.local) se envía solo la confirmación
+ *  al correo del formulario y no el aviso interno. No definir en producción. */
+export const MAIL_SKIP_ADMIN = process.env.NEXT_PUBLIC_CONTACT_SKIP_ADMIN === "1";
 
 const wrap = (content: string) => `<!doctype html>
 <html lang="es"><body style="margin:0;padding:24px;background:${COLORS.cream};font-family:Arial,Helvetica,sans-serif;color:${COLORS.navy}">

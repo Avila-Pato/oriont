@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import Image from "next/image";
 import { steps } from "@/data/solutions";
-
-const pad = (i: number) => String(i + 1).padStart(2, "0");
 
 /** Tiempo que se muestra cada etapa en el avance automático. */
 const AUTO_MS = 6500;
@@ -82,18 +81,20 @@ export default function StageTabs() {
                 <p className="font-display text-[30px] leading-[1.25] tracking-tight text-navy xl:text-[36px] short:text-[24px] xl:short:text-[28px]">{s.text}</p>
                 <p className="mt-5 max-w-160 text-[18px] leading-relaxed text-navy/75 xl:text-[20px] short:mt-3 short:text-[17px] xl:short:text-[18px]">{s.detail}</p>
               </div>
-              {/* columna derecha (bajo las pestañas 04–05): lo que hacemos en la etapa, en lista con
-                  líneas finas. Llena el lado derecho junto al texto (las etiquetas van en cada pestaña) */}
-              <div className="col-span-2 self-start pt-2">
-                <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-accent-ink">Lo que hacemos</p>
-                <ul className="mt-4 border-b border-navy/10">
-                  {s.points.map((p) => (
-                    <li key={p} className="flex gap-4 border-t border-navy/10 py-3.5 short:py-2.5 text-[17px] leading-snug xl:text-[18px] text-navy/80">
-                      <span aria-hidden className="mt-[0.6em] h-px w-4 flex-none bg-accent" />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
+              {/* columna derecha (bajo las pestañas 04–05): la foto de la etapa. Toma el alto del texto de
+                  la izquierda (self-stretch + h-full), con un mínimo; recorte con object-cover */}
+              <div className="col-span-2 self-stretch pt-2">
+                <div className="relative h-full min-h-44 overflow-hidden rounded-2xl bg-ice/60">
+                  <Image
+                    src={s.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1600px) 600px, 38vw"
+                    placeholder="blur"
+                    className="object-cover"
+                    style={s.imagePos ? { objectPosition: s.imagePos } : undefined}
+                  />
+                </div>
               </div>
             </div>
           );
@@ -133,7 +134,9 @@ export default function StageTabs() {
                   on ? "opacity-100" : "opacity-0"
                 }`}
               />
-              <span className="relative font-mono text-[12px] text-accent-ink">{pad(i)}</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="relative h-6 w-6 text-accent-ink">
+                <path d={s.icon} />
+              </svg>
               <span
                 className={`relative mt-3 block min-h-[2.3em] short:mt-2 font-display text-[22px] font-semibold leading-[1.15] tracking-tight transition-colors duration-200 xl:text-[28px] short:text-[21px] xl:short:text-[24px] ${
                   on ? "text-navy" : "text-navy/70 group-hover:text-navy"

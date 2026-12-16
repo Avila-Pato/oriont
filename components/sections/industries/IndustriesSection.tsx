@@ -9,7 +9,7 @@ export default function IndustriesSection() {
     // escritorio: abanico de circuito (SponsorCircuit) · celular y tablet: grilla compacta (SponsorGrid)
     <SponsorsReveal id="industrias" className="w-full bg-white lg:min-h-[100svh]">
       {/* título y descripción arriba, todas las marcas abajo */}
-      <div className="container-page grid gap-12 py-16 lg:gap-16">
+      <div className="container-page grid gap-12 pb-16 pt-8 lg:gap-16 lg:pt-10">
         {/* escritorio: título a la izquierda y, a la derecha, la marca encendida en el muro */}
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end">
         <div>
