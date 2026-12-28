@@ -320,6 +320,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
+            aria-controls="menu-movil"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
             // va dentro de la barra blanca larga del celular (sin fondo propio). Sin backdrop-blur: el
             // menú es fijo y el desenfoque se recalculaba en cada cuadro de scroll en el celular
@@ -340,6 +341,7 @@ export default function Navbar() {
       {/* menú móvil: siempre maquetado (está en el header fijo, no empuja la página); se abre con
           clip-path + opacity en vez de animar max-height */}
       <div
+        id="menu-movil"
         className={`mx-4 mt-2 rounded-3xl border border-navy/10 bg-white shadow-[0_30px_60px_-30px_rgba(33,37,92,0.45)] transition-[clip-path,opacity,visibility] duration-300 md:mx-8 lg:hidden ${
           open
             ? "pointer-events-auto visible opacity-100 [clip-path:inset(0_0_0_0_round_24px)]"

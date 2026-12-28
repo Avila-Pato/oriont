@@ -56,8 +56,9 @@ test.describe("en celular", () => {
     const cerrar = page.getByRole("button", { name: "Cerrar menú" });
     await expect(cerrar).toBeVisible();
 
-    // en móvil los enlaces llevan número delante: "02 Servicios"
-    await page.getByRole("link", { name: /Servicios$/ }).click();
+    // en móvil los enlaces llevan número delante: "02 Servicios". Se busca dentro del menú:
+    // el pie de página también tiene un enlace "Servicios"
+    await page.locator("#menu-movil").getByRole("link", { name: /Servicios$/ }).click();
     await expect(page.locator("#servicios")).toBeInViewport();
     await expect(page.getByRole("button", { name: "Abrir menú" })).toBeVisible();
   });
