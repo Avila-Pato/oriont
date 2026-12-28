@@ -112,10 +112,6 @@ export default function HeroSection() {
 
           <div className="flex-1">
             <div>
-                {/* 2xl: la tarjeta escala con el viewport en la misma proporción que en laptop
-                (~1345px: 560px de ancho ≈ 41vw). --hw = ancho. Borde izq.: alineado con el logo del
-                Navbar (contenedor 1600px + px-8 → 50% − 768px), pero nunca tan a la derecha que la
-                tarjeta pase de 2vw antes del centro, donde empieza el globo */}
                 <div className="relative z-20 mt-10 w-full max-w-[520px] lg:absolute lg:left-[max(2.5%,calc(50%-700px))]
                 2xl:[--hw:clamp(600px,40vw,860px)] 2xl:left-[max(2.5%,min(calc(50%-768px),calc(50%-var(--hw)-2vw)))]
                 lg:top-1/2 lg:mt-0 lg:w-auto lg:max-w-none lg:-translate-y-1/2">

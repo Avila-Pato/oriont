@@ -101,12 +101,6 @@ export default function ServicesSection() {
                 {...externalLink(b.href)}
                 className="group relative grid grid-cols-1 items-center gap-x-5 gap-y-4 py-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-y-5 sm:py-8 lg:grid-cols-[170px_minmax(0,1fr)_auto] lg:gap-x-7 xl:grid-cols-[210px_minmax(0,1fr)_auto] xl:py-10 lg:short:py-6"
               >
-                {/* fondo de la fila al pasar el mouse: celeste muy suave que sobresale un poco a los
-                    lados (opacidad de una capa: sin repintar ni mover nada) */}
-                <span
-                  aria-hidden
-                  className="absolute -inset-x-4 inset-y-2 rounded-2xl bg-ice/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                />
                 {/* logo sin fondo, en un espacio de alto fijo (alineado a la izquierda) */}
                 <span className="relative flex h-12 items-center sm:col-span-2 sm:h-16 lg:col-span-1">
                   {BRAND_LOGOS[b.id]}
@@ -127,15 +121,25 @@ export default function ServicesSection() {
                   </span>
                 </span>
 
-                {/* flecha: se rellena de marino al pasar sobre la fila (opacidad de una capa, sin repintar) */}
-                <span
-                  aria-hidden
-                  className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-full bg-navy/[0.06] max-sm:hidden text-navy transition-colors duration-300 group-hover:text-white"
-                >
-                  <span className="absolute inset-0 rounded-full bg-navy opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <span className="relative transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+                {/* llamado en texto, alineado al pie de la fila: el subrayado crece al pasar el mouse
+                    (scale-x, sin repintar) y la flecha se desplaza un poco */}
+                <span className="relative self-end justify-self-start font-mono text-[11px] uppercase tracking-[0.18em] text-navy sm:justify-self-end">
+                  <span className="inline-flex items-center gap-2 pb-1.5">
+                    {b.href.startsWith("#") ? "Ver más" : "Visitar sitio"}
+                    <span className="sr-only"> de {b.name}</span>
+                    <span
+                      aria-hidden
+                      className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    >
+                      {b.href.startsWith("#") ? "→" : "↗"}
+                    </span>
+                  </span>
+                  <span aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-navy/20" />
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-navy transition-transform duration-500 ease-out group-hover:scale-x-100"
+                  />
                 </span>
-                <span className="sr-only">Conocer {b.name}</span>
               </a>
             </li>
           ))}
