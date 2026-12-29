@@ -55,7 +55,7 @@ const nextConfig: NextConfig = {
   // desarrollo, la página no se hidrata y nada responde al toque)
   // y desde un túnel HTTPS (necesario para el sensor de movimiento en el celular):
   // VS Code Dev Tunnels (xxxx-3000.brs.devtunnels.ms) o Cloudflare Tunnel
-  allowedDevOrigins: ["192.168.*.*", "**.devtunnels.ms", "*.trycloudflare.com"],
+  allowedDevOrigins: ["192.168.*.*", "**.devtunnels.ms", "*.trycloudflare.com", "*.loca.lt"],
   experimental: {
     agentFeedback: true,
     // inlineCss probado y descartado (nov 2026): en Next 16.4 el CSS (80 KB) queda 3 veces en el
